@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joseph Sebastian — Housing Energy Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0B1623;
+    --navy2:   #111E30;
+    --navy3:   #1A2C42;
+    --steel:   #253D58;
+    --amber:   #F59E2B;
+    --amber2:  #FBBA49;
+    --cyan:    #38BDF8;
+    --cold:    #60A5FA;
+    --text:    #E2EBF5;
+    --muted:   #7FA0BE;
+    --border:  rgba(56,189,248,0.15);
+    --pill-bg: rgba(245,158,43,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 4rem;
+    background: rgba(11,22,35,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1rem; letter-spacing: 0.05em;
+    color: var(--amber); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); font-size: 0.82rem; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 8rem 4rem 5rem;
+  }
+
+  /* Thermal scan sweep — the signature */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      135deg,
+      #0B1623 0%, #0d2040 15%, #0a1a35 25%,
+      #1a0840 35%, #2a0a5a 42%, #1a1060 48%,
+      #0a2080 52%, #0055a0 57%, #0080b0 62%,
+      #00a060 68%, #30c040 72%, #90d020 76%,
+      #f0c000 80%, #ff8800 85%, #ff4400 90%,
+      #cc2200 94%, #800000 97%, #0B1623 100%
+    );
+    opacity: 0.22;
+    animation: thermal-sweep 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes thermal-sweep {
+    0%   { transform: translateX(-30%) skewX(-5deg); opacity: 0.18; }
+    100% { transform: translateX(30%) skewX(5deg);  opacity: 0.28; }
+  }
+
+  /* Scan line */
+  .hero::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent 0%, var(--cyan) 30%, var(--amber) 70%, transparent 100%);
+    opacity: 0.5;
+    animation: scan-line 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes scan-line {
+    0%   { left: 20%; opacity: 0.3; }
+    100% { left: 80%; opacity: 0.6; }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 760px; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--amber);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 28px; height: 1px; background: var(--amber);
+  }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+    font-weight: 700; line-height: 1.05; letter-spacing: -0.02em;
+    color: #fff; margin-bottom: 1.8rem;
+  }
+  h1 span { color: var(--amber); }
+
+  .hero-body {
+    font-size: 1.05rem; color: var(--muted); max-width: 580px;
+    line-height: 1.75; margin-bottom: 2.5rem;
+  }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-bottom: 2.8rem;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem; font-weight: 700; color: var(--cyan);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.76rem; color: var(--muted); letter-spacing: 0.06em;
+    text-transform: uppercase; margin-top: 0.2rem;
+  }
+
+  .hero-certs {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+  }
+  .cert-tag {
+    font-size: 0.74rem; font-weight: 500; letter-spacing: 0.05em;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--cyan);
+    background: rgba(56,189,248,0.07);
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    color: var(--muted); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+  .scroll-hint svg { opacity: 0.5; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--amber);
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block; width: 20px; height: 1px; background: var(--amber);
+  }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; line-height: 1.15; color: #fff;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--navy2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text strong { color: var(--text); }
+
+  .about-meta { display: flex; flex-direction: column; gap: 1.2rem; }
+  .meta-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 1.2rem; border-bottom: 1px solid var(--border);
+  }
+  .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .meta-key {
+    font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .meta-val { font-size: 0.9rem; color: var(--text); font-weight: 500; text-align: right; }
+
+  /* ── EXPERTISE ── */
+  .expertise-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .expertise-card {
+    background: var(--navy2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem 1.8rem;
+    transition: border-color 0.25s, transform 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .expertise-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--amber); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .expertise-card:hover { border-color: rgba(56,189,248,0.3); transform: translateY(-3px); }
+  .expertise-card:hover::before { transform: scaleX(1); }
+
+  .card-icon {
+    width: 44px; height: 44px; margin-bottom: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--pill-bg); border-radius: 3px;
+    font-size: 1.3rem;
+  }
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 0.6rem;
+  }
+  .card-body { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── CASE STUDY ── */
+  .case-study-section { background: var(--navy2); }
+
+  .case-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 1rem;
+    padding: 1.5rem 2rem;
+    background: var(--navy3);
+    border: 1px solid var(--border);
+    border-radius: 4px 4px 0 0;
+    margin-bottom: 0;
+  }
+  .case-header-left {}
+  .case-id {
+    font-size: 0.7rem; letter-spacing: 0.15em; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 0.3rem;
+  }
+  .case-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem; font-weight: 700; color: #fff;
+  }
+  .case-badges { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.6rem; }
+  .badge {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em;
+    padding: 0.25rem 0.7rem; border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .badge-red   { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+  .badge-amber { background: var(--pill-bg); color: var(--amber); border: 1px solid rgba(245,158,43,0.3); }
+  .badge-cyan  { background: rgba(56,189,248,0.1); color: var(--cyan); border: 1px solid rgba(56,189,248,0.25); }
+  .badge-green { background: rgba(52,211,153,0.1); color: #34d399; border: 1px solid rgba(52,211,153,0.25); }
+
+  .case-meta-bar {
+    display: flex; gap: 3rem; flex-wrap: wrap;
+    padding: 1rem 2rem;
+    background: rgba(10,18,30,0.5);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  .case-meta-item { }
+  .cmk { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .cmv { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+
+  .findings-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0 0 4px 4px;
+    overflow: hidden;
+  }
+  .finding-col {
+    padding: 1.8rem 2rem;
+    border-right: 1px solid var(--border);
+  }
+  .finding-col:last-child { border-right: none; }
+
+  .finding-col-header {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .finding-col-header.red    { color: #f87171; }
+  .finding-col-header.amber  { color: var(--amber); }
+  .finding-col-header.cyan   { color: var(--cyan); }
+
+  .finding-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .finding-list li {
+    font-size: 0.82rem; color: var(--muted); line-height: 1.5;
+    padding-left: 1rem; position: relative;
+  }
+  .finding-list li::before {
+    content: '·'; position: absolute; left: 0; color: var(--muted);
+  }
+
+  .observations-block {
+    margin-top: 1.5rem;
+    padding: 2rem;
+    background: var(--navy3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .obs-label {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 1rem;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+  }
+  .obs-text { font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
+  .obs-text + .obs-text { margin-top: 1rem; }
+
+  .rec-grid {
+    margin-top: 1.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+  }
+  .rec-item {
+    background: var(--navy2); padding: 1.4rem 1.8rem;
+  }
+  .rec-num {
+    font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem;
+    font-weight: 700; color: var(--steel); line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .rec-title { font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+  .rec-body  { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+  .priority-row {
+    margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .priority-block {
+    flex: 1; min-width: 200px; padding: 1.2rem 1.8rem;
+    border: 1px solid var(--border); border-radius: 4px;
+  }
+  .priority-block.high { border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.07); }
+  .priority-block.yes  { border-color: rgba(245,158,43,0.4); background: var(--pill-bg); }
+  .pbl { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+  .pbv { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; }
+  .priority-block.high .pbv { color: #f87171; }
+  .priority-block.yes  .pbv { color: var(--amber); }
+
+  /* ── QUALIFICATIONS ── */
+  .quals-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .qual-card {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.5rem; border: 1px solid var(--border);
+    border-radius: 4px; background: var(--navy2);
+    transition: border-color 0.2s;
+  }
+  .qual-card:hover { border-color: rgba(245,158,43,0.35); }
+  .qual-icon {
+    flex-shrink: 0; width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--pill-bg); border-radius: 3px;
+    font-size: 1.1rem; color: var(--amber);
+  }
+  .qual-body {}
+  .qual-title { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+  .qual-issuer { font-size: 0.78rem; color: var(--muted); }
+  .qual-date { font-size: 0.72rem; color: var(--cyan); margin-top: 0.25rem; }
+
+  /* ── SKILLS BAR ── */
+  .skills-section { background: var(--navy2); }
+  .skills-columns {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+  }
+  .skill-group-title {
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem;
+    font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1.4rem;
+  }
+  .skill-items { display: flex; flex-direction: column; gap: 0.9rem; }
+  .skill-row { display: flex; flex-direction: column; gap: 0.35rem; }
+  .skill-label-row { display: flex; justify-content: space-between; }
+  .skill-name { font-size: 0.84rem; color: var(--text); }
+  .skill-pct  { font-size: 0.76rem; color: var(--muted); font-family: 'Space Grotesk', sans-serif; }
+  .skill-bar-track {
+    height: 3px; background: var(--steel); border-radius: 2px; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--cold), var(--cyan));
+    animation: fill-bar 1.2s ease-out both;
+  }
+  .skill-bar-fill.warm {
+    background: linear-gradient(90deg, var(--amber), #FF8C42);
+  }
+  @keyframes fill-bar { from { width: 0 !important; } }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--navy); border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-inner p { color: var(--muted); margin-bottom: 2.5rem; font-size: 0.95rem; line-height: 1.75; }
+  .contact-links {
+    display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;
+  }
+  .contact-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.6rem; border-radius: 3px;
+    font-size: 0.85rem; font-weight: 600; text-decoration: none;
+    letter-spacing: 0.04em; transition: all 0.2s;
+  }
+  .contact-btn.primary {
+    background: var(--amber); color: #0B1623;
+  }
+  .contact-btn.primary:hover { background: var(--amber2); }
+  .contact-btn.secondary {
+    border: 1px solid var(--border); color: var(--cyan); background: rgba(56,189,248,0.06);
+  }
+  .contact-btn.secondary:hover { border-color: var(--cyan); background: rgba(56,189,248,0.12); }
+
+  .footer-note { font-size: 0.75rem; color: var(--steel); border-top: 1px solid var(--border); padding-top: 2rem; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none; border-top: 1px solid var(--border); margin: 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .hero-stats { gap: 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .findings-grid { grid-template-columns: 1fr; }
+    .rec-grid { grid-template-columns: 1fr; }
+    .meta-val { text-align: left; }
+    .case-meta-bar { gap: 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero::before, .hero::after { animation: none; }
+    .skill-bar-fill { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">JS · Thermographer</a>
+  <ul class="nav-links">
+    <li><a href="#about">Profile</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#casestudy">Case Study</a></li>
+    <li><a href="#qualifications">Qualifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Housing Energy Portfolio · 2026</div>
+    <h1>Joseph<br><span>Sebastian</span></h1>
+    <p class="hero-body">
+      Certified Thermographer and Energy Coordinator advancing thermal comfort,
+      fuel poverty alleviation, and housing decarbonisation across East Middlesbrough's
+      most vulnerable communities.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">MSc</div>
+        <div class="stat-label">Sustainable Energy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">ITC I</div>
+        <div class="stat-label">Certified Thermographer</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">L3</div>
+        <div class="stat-label">Energy Awareness</div>
+      </div>
+    </div>
+
+    <div class="hero-certs">
+      <span class="cert-tag">ITC Level I Thermography</span>
+      <span class="cert-tag">ISO 14001:2015</span>
+      <span class="cert-tag">City & Guilds Level 3</span>
+      <span class="cert-tag">CEnv (In Progress)</span>
+      <span class="cert-tag">Microsoft Sustainability</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+    scroll
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="section-label">Professional Profile</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Energy sector professional with an <strong>MSc in Sustainable Energy and Clean Technology</strong>
+          from Teesside University, currently serving as Energy Coordinator on the Thermal Comfort Project
+          at Community Ventures (CVL) in East Middlesbrough.
+        </p>
+        <p>
+          Working at the intersection of <strong>thermal building physics, fuel poverty advocacy,
+          and community-centred support</strong>, I carry out ITC Level I certified thermal imaging surveys,
+          home energy assessments, and practical measures installation for vulnerable households.
+        </p>
+        <p>
+          My background spans <strong>renewable energy systems, embedded electronics, carbon reporting
+          (ISO 14064), and DEFRA environmental standards</strong> — enabling a rigorous, technically
+          grounded approach to housing decarbonisation and retrofit referrals.
+        </p>
+        <p>
+          Actively pursuing <strong>Chartered Environmentalist (CEnv)</strong> status through the
+          Society for the Environment, with a long-term commitment to the UK's Net Zero agenda.
+        </p>
+      </div>
+      <div class="about-meta">
+        <div class="meta-row">
+          <span class="meta-key">Role</span>
+          <span class="meta-val">Energy Coordinator</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">Organisation</span>
+          <span class="meta-val">Community Ventures (CVL)</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">Location</span>
+          <span class="meta-val">Middlesbrough, UK</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">Specialisms</span>
+          <span class="meta-val">Thermal Imaging · Fuel Poverty · Retrofit</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">Qualification Level</span>
+          <span class="meta-val">MSc · ITC Level I · City & Guilds L3</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">Contact</span>
+          <span class="meta-val">jsebastian428@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-inner">
+    <div class="section-label">Core Expertise</div>
+    <h2>What I Bring to Housing</h2>
+    <div class="expertise-grid">
+
+      <div class="expertise-card">
+        <div class="card-icon">🌡</div>
+        <div class="card-title">Thermal Imaging Surveys</div>
+        <div class="card-body">
+          ITC Level I certified thermographer conducting exterior and interior infrared surveys to
+          identify air leakage, insulation deficiencies, cold bridges, and mould-risk cold spots
+          across the building envelope.
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="card-icon">🏠</div>
+        <div class="card-title">Home Energy Assessments</div>
+        <div class="card-body">
+          Holistic one-to-one assessments covering tariff review, energy usage behaviour,
+          bill management, and identification of retrofit improvements — delivered in plain
+          language to all household types.
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="card-icon">🔥</div>
+        <div class="card-title">Fuel Poverty Support</div>
+        <div class="card-body">
+          Frontline support navigating energy trust funds, hardship schemes, benefits checks,
+          and debt management for low-income and vulnerable households, with referrals to
+          money advice and CVL partner services.
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="card-icon">🔧</div>
+        <div class="card-title">Retrofit & Measures Referral</div>
+        <div class="card-body">
+          Identifying and escalating insulation, ventilation, and heating improvement needs
+          to Construction Manager and external partners. Installing draught excluders,
+          radiator reflectors, and LED lighting from project kits.
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="card-icon">📊</div>
+        <div class="card-title">Carbon & Sustainability Reporting</div>
+        <div class="card-body">
+          Grounded in ISO 14064 greenhouse gas accounting, DEFRA environmental standards,
+          and energy management systems (ISO 50001/14001), with Microsoft Sustainability
+          Manager certification.
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="card-icon">💡</div>
+        <div class="card-title">Community Education & Training</div>
+        <div class="card-body">
+          Designing and delivering awareness sessions on fuel poverty and energy efficiency
+          for frontline staff, volunteers, and community groups — accessible, practical,
+          and impact-focused.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CASE STUDY -->
+<section class="case-study-section" id="casestudy">
+  <div class="section-inner">
+    <div class="section-label">Live Case Study</div>
+    <h2>Thermal Comfort Inspection</h2>
+
+    <!-- Report header -->
+    <div class="case-header">
+      <div class="case-header-left">
+        <div class="case-id">Report ID: JS-20260618-5145</div>
+        <div class="case-title">19 Lytton Street, Middlesbrough</div>
+        <div class="case-badges">
+          <span class="badge badge-red">Thermal Comfort: 4/5 — Poor</span>
+          <span class="badge badge-amber">Ambient: 17°C</span>
+          <span class="badge badge-cyan">Exterior + Interior Scanned</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-meta-bar">
+      <div class="case-meta-item">
+        <div class="cmk">Technician</div>
+        <div class="cmv">Joseph Sebastian, ITC Level I</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="cmk">Date of Visit</div>
+        <div class="cmv">25 June 2026</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="cmk">Generated</div>
+        <div class="cmv">18 June 2026, 09:53</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="cmk">Camera</div>
+        <div class="cmv">HIKMICRO (ε 0.91)</div>
+      </div>
+    </div>
+
+    <!-- Findings -->
+    <div class="findings-grid">
+      <div class="finding-col">
+        <div class="finding-col-header red">Air Leakage</div>
+        <ul class="finding-list">
+          <li>Window draughts (living room)</li>
+          <li>Door seal leakage at threshold</li>
+          <li>Letterbox air infiltration</li>
+          <li>Pipe entry air gaps</li>
+          <li>Electrical socket draughts (front wall)</li>
+          <li>Skirting board gaps</li>
+          <li>Extract fan leakage (kitchen)</li>
+        </ul>
+      </div>
+      <div class="finding-col">
+        <div class="finding-col-header amber">Moisture & Structural</div>
+        <ul class="finding-list">
+          <li>Mould-risk cold spots — living room wall (3 locations)</li>
+          <li>Structural cold bridges on external wall beam</li>
+          <li>Insulation missing / deficient at windows</li>
+          <li>Wall void defects</li>
+          <li>Poor retrofit installation evidence</li>
+          <li>Cladding defects (exterior)</li>
+        </ul>
+      </div>
+      <div class="finding-col">
+        <div class="finding-col-header cyan">Building Envelope</div>
+        <ul class="finding-list">
+          <li>Areas covered: Doors · Walls · Windows · Roof · Floors</li>
+          <li>Interior: All principal rooms scanned</li>
+          <li>Significant heat loss — main entrance and living room</li>
+          <li>Multiple cold surfaces increasing interstitial condensation risk</li>
+          <li>Uncontrolled cold air ingress confirmed via thermal signatures</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Technician observations -->
+    <div class="observations-block">
+      <div class="obs-label">Technician Observations</div>
+      <p class="obs-text">
+        The thermal imaging survey identified multiple defects affecting thermal performance,
+        with the most significant heat loss occurring around the main entrance and living room.
+        Air infiltration was detected through the front door letterbox and beneath the threshold,
+        indicating failed weather seals. Insulation deficiencies around the living room windows
+        resulted in elevated heat loss and reduced internal surface temperatures. Structural cold
+        bridging along the external wall beam created localised cold areas where heat transfers
+        through the building fabric more readily than surrounding insulated sections.
+      </p>
+      <p class="obs-text">
+        Multiple mould-risk cold spots across different living room wall sections suggest deficiencies
+        within the wall construction rather than isolated faults — increasing the likelihood of
+        interstitial condensation during periods of low external temperature and elevated indoor humidity.
+        Significant air leakage was also identified around the kitchen extract fan, indicating inadequate
+        sealing around the ventilation penetration.
+      </p>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="rec-grid">
+      <div class="rec-item">
+        <div class="rec-num">01</div>
+        <div class="rec-title">Front Door Draught-Proofing</div>
+        <div class="rec-body">Inspect and replace defective weather seals, threshold strips, and letterbox seal. Install appropriate draught-proofing measures to eliminate cold air ingress.</div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">02</div>
+        <div class="rec-title">Electrical Socket Sealing</div>
+        <div class="rec-body">Seal socket penetrations on external walls using airtight gaskets or expanding sealant to minimise convective heat loss through the wall construction.</div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">03</div>
+        <div class="rec-title">Window Insulation Investigation</div>
+        <div class="rec-body">Investigate whether deficiencies stem from failed perimeter sealing, inadequate cavity insulation, or poorly insulated window reveals — remedial works as required.</div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">04</div>
+        <div class="rec-title">Cold Bridge & Mould Monitoring</div>
+        <div class="rec-body">Assess external wall beam for additional insulation measures. Monitor mould-risk cold spots for condensation and microbial growth, improving ventilation and background heating.</div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">05</div>
+        <div class="rec-title">Kitchen Extract Fan Resealing</div>
+        <div class="rec-body">Reseal the kitchen extract fan installation to prevent unwanted air leakage while maintaining effective ventilation system operation.</div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">06</div>
+        <div class="rec-title">Follow-Up Thermal Inspection</div>
+        <div class="rec-body">A repeat infrared survey following completion of remedial works, under suitable environmental conditions, to verify heat loss pathways have been eliminated.</div>
+      </div>
+    </div>
+
+    <div class="priority-row">
+      <div class="priority-block high">
+        <div class="pbl">Priority Level</div>
+        <div class="pbv">High — Action Within 7 Days</div>
+      </div>
+      <div class="priority-block yes">
+        <div class="pbl">Follow-Up Required</div>
+        <div class="pbv">Yes — Repeat Thermal Survey</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- QUALIFICATIONS -->
+<section id="qualifications">
+  <div class="section-inner">
+    <div class="section-label">Qualifications & Certifications</div>
+    <h2>Credentials</h2>
+    <div class="quals-grid">
+
+      <div class="qual-card">
+        <div class="qual-icon">🎓</div>
+        <div class="qual-body">
+          <div class="qual-title">MSc Sustainable Energy and Clean Technology (Advanced Practice)</div>
+          <div class="qual-issuer">Teesside University, Middlesbrough</div>
+          <div class="qual-date">Graduated June 2024</div>
+        </div>
+      </div>
+
+      <div class="qual-card">
+        <div class="qual-icon">🎓</div>
+        <div class="qual-body">
+          <div class="qual-title">BEng Electronics and Communication Engineering</div>
+          <div class="qual-issuer">Vinayaka Mission Research Foundation, India</div>
+          <div class="qual-date">Graduated July 2021</div>
+        </div>
+      </div>
+
+      <div class="qual-card">
+        <div class="qual-icon">🌡</div>
+        <div class="qual-body">
+          <div class="qual-title">ITC Level I / Category I Certified Thermographer</div>
+          <div class="qual-issuer">Infrared Training Centre (ITC)</div>
+          <div class="qual-date">March 2026 — Valid until March 2031</div>
+        </div>
+      </div>
+
+      <div class="qual-card">
+        <div class="qual-icon">⚡</div>
+        <div class="qual-body">
+          <div class="qual-title">Level 3 Award in Energy Awareness (6281-01 E)</div>
+          <div class="qual-issuer">City & Guilds</div>
+          <div class="qual-date">Active</div>
+        </div>
+      </div>
+
+      <div class="qual-card">
+        <div class="qual-icon">🌿</div>
+        <div class="qual-body">
+          <div class="qual-title">ISO 14001:2015 — Environmental Management Systems</div>
+          <div class="qual-issuer">Alison</div>
+          <div class="qual-date">July 2025</div>
+        </div>
+      </div>
+
+      <div class="qual-card">
+        <div class="qual-icon">☁</div>
+        <div class="qual-body">
+          <div class="qual-title">Microsoft Sustainability Manager</div>
+          <div class="qual-issuer">Microsoft Learn</div>
+          <div class="qual-date">October 2025</div>
+        </div>
+      </div>
+
+      <div class="qual-card">
+        <div class="qual-icon">🌍</div>
+        <div class="qual-body">
+          <div class="qual-title">Human Health and Climate Change</div>
+          <div class="qual-issuer">UN CC: Learn / One UN Climate Change Learning Partnership</div>
+          <div class="qual-date">April 2025</div>
+        </div>
+      </div>
+
+      <div class="qual-card">
+        <div class="qual-icon">🏆</div>
+        <div class="qual-body">
+          <div class="qual-title">Chartered Environmentalist (CEnv)</div>
+          <div class="qual-issuer">Society for the Environment (SocEnv)</div>
+          <div class="qual-date">In Progress</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-inner">
+    <div class="section-label">Technical Skills</div>
+    <h2>Capabilities</h2>
+    <div class="skills-columns">
+
+      <div>
+        <div class="skill-group-title">Housing & Energy</div>
+        <div class="skill-items">
+
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">Thermal Imaging (ITC Level I)</span>
+              <span class="skill-pct">Certified</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill warm" style="width:95%"></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">Home Energy Assessments</span>
+              <span class="skill-pct">Advanced</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill warm" style="width:90%"></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">Fuel Poverty & Benefits Referral</span>
+              <span class="skill-pct">Advanced</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill warm" style="width:88%"></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">Retrofit & Measures Identification</span>
+              <span class="skill-pct">Proficient</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill warm" style="width:82%"></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">Carbon Reporting (ISO 14064 / DEFRA)</span>
+              <span class="skill-pct">Proficient</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill warm" style="width:78%"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-title">Technical & Engineering</div>
+        <div class="skill-items">
+
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">Renewable Energy Systems & Modelling</span>
+              <span class="skill-pct">Advanced</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width:88%"></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">Python / C / C++ / JavaScript</span>
+              <span class="skill-pct">Proficient</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width:80%"></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">MATLAB Simulink / AutoCAD / Revit</span>
+              <span class="skill-pct">Proficient</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width:75%"></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">Embedded Systems & PCB Design</span>
+              <span class="skill-pct">Proficient</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width:78%"></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">CRM / Case Management Systems</span>
+              <span class="skill-pct">Proficient</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width:82%"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <div class="section-label" style="justify-content:center; margin-bottom:1rem">Get In Touch</div>
+      <h2 style="font-size:2rem; margin-bottom:1rem;">Let's Work Together</h2>
+      <p>
+        Available for housing decarbonisation roles, energy assessment projects, thermal comfort
+        surveys, and sustainability-related positions across the UK. Open to local authority,
+        housing association, and third-sector opportunities.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:jsebastian428@gmail.com" class="contact-btn primary">
+          ✉ jsebastian428@gmail.com
+        </a>
+        <a href="https://linkedin.com/in/joseph-sebastian-9599839a" target="_blank" class="contact-btn secondary">
+          LinkedIn Profile →
+        </a>
+      </div>
+      <div class="footer-note">
+        Joseph Sebastian · Energy Coordinator &amp; Certified Thermographer · Middlesbrough, UK
+        · +44 7435 773001<br>
+        Portfolio generated June 2026 · Report ID reference: JS-20260618-5145
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
